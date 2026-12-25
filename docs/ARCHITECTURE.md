@@ -18,7 +18,7 @@ FastAPI application
 In-memory demo metadata
 ```
 
-The frontend currently renders a local demo dataset so the interface can be developed independently. The backend exposes the first API contract but the frontend has not yet been wired to consume it.
+The frontend starts with a local demo fallback, requests the demo catalogue from the FastAPI endpoint, and replaces the fallback when the API responds successfully. The backend currently returns an in-memory demo catalogue.
 
 ## Planned system
 
