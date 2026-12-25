@@ -1,37 +1,111 @@
-# MusicFlow REA
+# MusicFlow
 
-An independently implemented, responsive music-player learning project.
+**An independent, responsive music discovery and listening interface.**
 
-## Project goal
+MusicFlow is a personal full-stack project exploring the structure and user experience of modern music applications. It uses original code and design. It is not affiliated with Spotify.
 
-Build a polished music application for desktop and mobile browsers, using original code and assets. The project may integrate with Spotify only through supported Spotify Developer Platform APIs and SDKs, subject to current eligibility, user authorization, and platform policies.
+## Current implementation
 
-This project does not copy Spotify's proprietary source code, private backend, protected assets, or music catalogue.
+- Responsive React + TypeScript + Vite interface.
+- Navigation shell for Home, Discover, Radio, and Library.
+- Search across the local demo track list.
+- Category filters for Electronic, Chill, and Indie.
+- Like/unlike interactions and selected-track state.
+- Player controls as a UI prototype only.
+- FastAPI backend with health and demo-track endpoints.
+- REA workflow, architecture, and status documentation.
 
-## Planned stack
+**Important:** The current player does not stream audio. The demo catalogue contains metadata only.
 
-- Frontend: React + TypeScript + Vite
-- Backend: Python + FastAPI
-- Database: SQLite for local development; PostgreSQL when deployment requires it
-- Authentication: secure application-owned sessions
-- Integrations: Spotify OAuth / Web API where permitted
-- Testing: frontend component tests, backend API tests, and browser-based end-to-end checks
+## Repository layout
 
-## Planned milestones
+```text
+Music_FLOW_REA/
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   └── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── PROJECT_STATUS.md
+│   └── REA_WORKFLOW.md
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── README.md
+├── .env.example
+└── .gitignore
+```
 
-1. Requirements, API-policy review, and interface research using permitted references.
-2. Responsive application shell and navigation.
-3. Search, browse, library, album, artist, and playlist views.
-4. Application backend, persistence, and authentication.
-5. Spotify account connection and permitted API features.
-6. Playback integration where the user's Spotify account and current Spotify product rules allow it.
-7. Accessibility, responsive, security, and regression testing.
-8. Deployment and setup documentation.
+## Run the frontend
 
-## Important integration notes
+Requires Node.js 20 or newer.
 
-Spotify API access and playback capabilities vary by account type, app mode, geography, and current Spotify developer policies. No feature will be represented as available until it has been verified against the current official documentation and tested with an authorized account.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local Vite address printed in the terminal (normally http://localhost:5173).
+
+## Run the backend
+
+Requires Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+API health: http://127.0.0.1:8000/api/health  
+Demo tracks: http://127.0.0.1:8000/api/tracks  
+Interactive API docs: http://127.0.0.1:8000/docs
+
+## Technology
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI, Pydantic |
+| Initial data | In-memory demonstration catalogue |
+| Planned persistence | SQLite for development, PostgreSQL for deployment |
+
+## REA tool review
+
+The requested [webEmbedding repository](https://github.com/jongko54/webEmbedding) has been reviewed at the README, package metadata, and license level.
+
+- It is an MIT-licensed browser capture and page-reconstruction tool.
+- Its documented workflow uses Node.js 20+, Python 3.9+, Chrome/Chromium, and Playwright-based browser capture.
+- It can capture rendered HTML, CSS, screenshots, assets, and responsive states.
+- Its own documentation warns that it does not reproduce the original page JavaScript or server behavior such as search, payments, and live data.
+- Full capture and local file output run on the user's local machine. The hosted MCP endpoint is limited to read-only URL inspection/classification.
+
+**It has been reviewed, not installed or executed in this environment.** We will use its permitted observation and verification workflow only where appropriate. We will not use it to copy Spotify's proprietary source, protected assets, private APIs, restricted content, or backend.
+
+See [REA workflow](docs/REA_WORKFLOW.md).
+
+## Spotify integration
+
+Spotify features are not enabled yet. Any future integration must use current official Spotify APIs/SDKs and comply with developer terms, account eligibility, authorization, and playback restrictions. Spotify metadata access does not grant rights to stream music.
+
+Never commit API secrets. Use a hosting provider's secret manager for server-side credentials.
 
 ## Development status
 
-Initial repository setup. Implementation has not started.
+**Milestone 1 — Foundation:** initial UI and API scaffold committed.  
+**Next:** connect the frontend to the API, validate the responsive design, and add automated tests. REA capture execution is a separate local-machine step because the browser capture engine writes files to a local output directory.
