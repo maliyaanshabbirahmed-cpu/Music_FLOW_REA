@@ -24,12 +24,16 @@ class Track(BaseModel):
     album: str
     duration: str
     category: str
+    color: str
 
 
 DEMO_TRACKS = [
-    Track(id=1, title="Midnight City", artist="M83", album="Hurry Up, We're Dreaming", duration="4:03", category="Electronic"),
-    Track(id=2, title="Sunset Lover", artist="Petit Biscuit", album="Presence", duration="3:57", category="Chill"),
-    Track(id=3, title="The Less I Know The Better", artist="Tame Impala", album="Currents", duration="3:36", category="Indie"),
+    Track(id=1, title="Midnight City", artist="M83", album="Hurry Up, We're Dreaming", duration="4:03", category="Electronic", color="art-violet"),
+    Track(id=2, title="Sunset Lover", artist="Petit Biscuit", album="Presence", duration="3:57", category="Chill", color="art-orange"),
+    Track(id=3, title="The Less I Know The Better", artist="Tame Impala", album="Currents", duration="3:36", category="Indie", color="art-pink"),
+    Track(id=4, title="A Moment Apart", artist="ODESZA", album="A Moment Apart", duration="3:54", category="Electronic", color="art-blue"),
+    Track(id=5, title="Weightless", artist="Arlo Parks", album="Collapsed in Sunbeams", duration="3:12", category="Indie", color="art-green"),
+    Track(id=6, title="Intro", artist="The xx", album="xx", duration="2:07", category="Chill", color="art-slate"),
 ]
 
 
