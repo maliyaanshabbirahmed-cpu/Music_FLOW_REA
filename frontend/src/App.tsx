@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AudioLines, Search, Home, Library, Plus, Heart, ChevronLeft,
   ChevronRight, Play, Pause, SkipBack, SkipForward, Shuffle,
@@ -40,12 +40,27 @@ export default function App() {
   const [activeNav, setActiveNav] = useState("Home");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
+  const [catalogue, setCatalogue] = useState<Track[]>(tracks);
   const [current, setCurrent] = useState<Track>(tracks[0]);
   const [playing, setPlaying] = useState(false);
   const [liked, setLiked] = useState<number[]>([2, 5]);
   const [mobileMenu, setMobileMenu] = useState(false);
 
-  const visibleTracks = useMemo(() => tracks.filter((track) => {
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/tracks")
+      .then((response) => { if (!response.ok) throw new Error("API unavailable"); return response.json(); })
+      .then((items: Track[]) => {
+        if (!cancelled && Array.isArray(items) && items.length) {
+          setCatalogue(items);
+          setCurrent((selected) => items.find((item) => item.id === selected.id) ?? items[0]);
+        }
+      })
+      .catch(() => { /* Keep the local demo catalogue if the API is offline. */ });
+    return () => { cancelled = true; };
+  }, []);
+
+  const visibleTracks = useMemo(() => catalogue.filter((track) => {
     const matchesQuery = `${track.title} ${track.artist} ${track.album}`.toLowerCase().includes(query.toLowerCase());
     const matchesFilter = filter === "All" || track.category === filter;
     return matchesQuery && matchesFilter;
