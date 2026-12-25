@@ -12,7 +12,8 @@ MusicFlow is a personal full-stack project exploring the structure and user expe
 - Category filters for Electronic, Chill, and Indie.
 - Like/unlike interactions and selected-track state.
 - Player controls as a UI prototype only.
-- FastAPI backend with health and demo-track endpoints.
+- Frontend catalogue fetch from FastAPI, with local fallback data.
+- FastAPI health and six-track demo catalogue endpoints.
 - REA workflow, architecture, and status documentation.
 
 **Important:** The current player does not stream audio. The demo catalogue contains metadata only.
@@ -108,4 +109,4 @@ Never commit API secrets. Use a hosting provider's secret manager for server-sid
 ## Development status
 
 **Milestone 1 — Foundation:** initial UI and API scaffold committed.  
-**Next:** connect the frontend to the API, validate the responsive design, and add automated tests. REA capture execution is a separate local-machine step because the browser capture engine writes files to a local output directory.
+**Next:** run the new GitHub Actions checks, execute webEmbedding capture on a local machine, and add persistence, authentication, playlists, and lawful real playback. REA capture writes artifacts to a local output directory and has not yet been executed.
